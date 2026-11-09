@@ -12,7 +12,7 @@ const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url');
 const jwt = 'x.' + b64({ sub: 'u1', role: 'authenticated', exp: 4102444800 }) + '.y';
 const user = { id: 'u1', email: 'test@example.com', aud: 'authenticated', role: 'authenticated' };
 
-async function openPortal(browser, profile, hash = '') {
+async function openPortal(browser, profile, hash = '', tables = {}) {
   const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
   const errors = []; let where = 'load';
   page.on('pageerror', e => errors.push(`[${where}] ${e.message}`));
@@ -26,6 +26,9 @@ async function openPortal(browser, profile, hash = '') {
       if (u.pathname.startsWith('/auth/v1/user')) return route.fulfill({ json: user });
       if (u.pathname.startsWith('/auth/v1/')) return route.fulfill({ json: {} });
       if (u.pathname.startsWith('/rest/v1/profiles')) return route.fulfill({ json: single ? profile : [profile] });
+      const rows = tables[u.pathname.split('/').pop()];
+      if (rows && rows.status) return route.fulfill({ status: rows.status, json: { message: 'simulated failure' } });
+      if (rows) return route.fulfill({ json: single ? rows[0] : rows });
       if (u.pathname.startsWith('/rest/v1/')) return route.fulfill({ json: single ? {} : [] });
       return route.fulfill({ json: {} });
     }
@@ -71,6 +74,31 @@ async function openPortal(browser, profile, hash = '') {
       if (KNOWN_BROKEN[id] && errors.length > before) { errors.splice(before); knownSeen.add(id); }
     }
     check(errors.length === 0, `${role}: ${ids.length} pages open without errors${errors.length ? '\n    ' + errors.join('\n    ') : ''}`);
+    await page.close();
+  }
+
+  { // dashboard shows real numbers from the database (it used to read empty placeholder lists)
+    const items = units => [{ sku: 'SKU-1', cartonDesc: 'Accent Table', totalUnits: String(units) }];
+    const tables = {
+      pallets: [{ id: 'p1', truck_id: 't1', cust_id: 'c1', items: items(40) }, { id: 'p2', truck_id: 't1', cust_id: 'c1', items: items(25) }],
+      trucks: [{ id: 't1', name: 'Truck 1', cust_id: 'c1', date: '2026-11-01' }],
+      orders: [{ id: 'o1', status: 'pending' }, { id: 'o2', status: 'picked_up' }],
+      invoices: [{ total: 120.5, status: 'due' }, { total: 99, status: 'paid' }],
+    };
+    const { page, errors } = await openPortal(browser, { id: 'u1', role: 'customer', customer_id: 'c1', active: true }, '', tables);
+    await page.fill('#lgEmail', 'test@example.com'); await page.fill('#lgPass', 'secret123'); await page.click('#lgBtn');
+    await page.waitForFunction(() => { const t = document.getElementById('dashPallets')?.textContent; return t && t !== '…'; }, null, { timeout: 15000 }).catch(() => {});
+    const got = await page.evaluate(() => ['dashPallets', 'dashUnits', 'dashOrders', 'dashBalance'].map(id => document.getElementById(id)?.textContent.trim()));
+    check(JSON.stringify(got) === JSON.stringify(['2', '65', '1', '$120.50']), `dashboard shows real counts (got ${got.join(', ')})`);
+    check(errors.length === 0, `dashboard: no errors${errors.length ? ' ' + errors.join('; ') : ''}`);
+    await page.close();
+  }
+
+  { // dashboard shows a retry instead of hanging when the database errors
+    const { page } = await openPortal(browser, { id: 'u1', role: 'customer', customer_id: 'c1', active: true }, '', { pallets: { status: 500 } });
+    await page.fill('#lgEmail', 'test@example.com'); await page.fill('#lgPass', 'secret123'); await page.click('#lgBtn');
+    await page.waitForSelector('[data-dash-retry]', { timeout: 15000 }).catch(() => {});
+    check(await page.isVisible('[data-dash-retry]'), 'dashboard shows Retry when loading fails');
     await page.close();
   }
 
