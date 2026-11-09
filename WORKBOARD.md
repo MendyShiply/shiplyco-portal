@@ -9,7 +9,7 @@ are not claimed by someone else. Claim yours here, commit and push the claim
 
 | Agent | Folders / files | Task | Since |
 |---|---|---|---|
-| _none_ | | | |
+| Claude Code | features/dashboard/ | Fix dashboard showing zeros (wire it to real Supabase data) | 2026-11-09 |
 
 ## Recently finished
 
