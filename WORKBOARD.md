@@ -15,7 +15,7 @@ are not claimed by someone else. Claim yours here, commit and push the claim
 
 | Agent | What | Date |
 |---|---|---|
-| Claude Code | AI marketing department: /cmo skill, 21 agents in .claude/agents/, 53 marketing skills in .claude/skills/, company profile draft in .agents/product-marketing.md, guide in marketing/README.md. No app code touched. | 2026-11-22 |
+| Claude Code | Marketing department moved out of the portal into its own private repo (shiply-marketing). Nothing marketing related left here. | 2026-11-22 |
 | Claude Code | Dashboard now loads real pallets, units, open orders and balance from Supabase (was always 0). Shows Retry if loading fails. Tests added. | 2026-11-09 |
 | Claude Code | Deployed supabase/functions/invite-user (v1, verify_jwt on). Rejects non-logged-in callers. Deployed via Supabase Management API. Open issue: deployed tara-voice has verify_jwt OFF (anyone can call it). | 2026-11-05 |
 | Mendy + Claude Code | RLS migration 20261105000000 APPLIED to live Supabase. Verified: anon key now reads 0 rows from every table and cannot insert. | 2026-11-05 |
