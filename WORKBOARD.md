@@ -9,7 +9,7 @@ are not claimed by someone else. Claim yours here, commit and push the claim
 
 | Agent | Folders / files | Task | Since |
 |---|---|---|---|
-| _none_ | | | |
+| Claude Code | .claude/, .agents/, marketing/ (new, no app code) | AI marketing department: skills + agent teams | 2026-11-22 |
 
 ## Recently finished
 
