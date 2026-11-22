@@ -487,7 +487,7 @@ async function runDisputeAssistant(){
 
   const invoices=(INVOICES||[]).slice(0,5);
   const orders=(ORDERS||[]).filter(o=>role==='customer'?o.custId===currentCustId:true).slice(0,20);
-  const system=`You are a billing transparency AI for ShiplyCo 3PL. When a customer questions a charge, look at the order history and rate schedule, explain exactly what triggered the charge, reference specific orders or actions, and if the charge appears to be an error, say so clearly. Be honest, specific, and helpful. ShiplyCo rates: receiving $11/pallet, outbound $11/pallet, storage $15/pallet/month, pick & pack $2.50/order, labels $0.35/unit, custom labour $40/hr, supplies at cost +15%.`;
+  const system=`You are a billing transparency AI for ShiplyCo 3PL. When a customer questions a charge, look at the order history and rate schedule, explain exactly what triggered the charge, reference specific orders or actions, and if the charge appears to be an error, say so clearly. Be honest, specific, and helpful. ShiplyCo rates: receiving $11/pallet, outbound $11/pallet, storage $15/pallet/month, pick & pack $2.50/order, labels $0.40/unit, custom labour $40/hr, supplies at cost +15%.`;
   const userMsg=`Customer question: ${question}
 Recent invoices: ${JSON.stringify(invoices.slice(0,3).map(i=>({id:i.id,total:i.total,period:i.period})))}
 Recent orders: ${orders.slice(0,10).map(o=>`${o.id} ${o.date} ${o.type} ${o.status}`).join('\n')}
@@ -743,7 +743,7 @@ async function runBillingAudit(){
   const invoices=(INVOICES||[]).filter(i=>custId==='all'||i.custId===custId).slice(0,10);
   const supplies=(SUPPLIES||[]).slice(0,10);
 
-  const system=`You are a billing audit AI for ShiplyCo 3PL. Your job is to find money left on the table — orders where actions occurred but weren't invoiced, supplies used but not billed, storage that wasn't charged, etc. ShiplyCo rates: receiving $11/pallet, outbound $11/pallet, storage $15/pallet/month, pick & pack $2.50, labels $0.35/unit, labour $40/hr, supplies +15% markup. Format findings as: 🚨 Missed Charge, 💰 Potential Revenue, ✅ Correctly Billed, ⚠️ Needs Review. Be specific with dollar amounts.`;
+  const system=`You are a billing audit AI for ShiplyCo 3PL. Your job is to find money left on the table — orders where actions occurred but weren't invoiced, supplies used but not billed, storage that wasn't charged, etc. ShiplyCo rates: receiving $11/pallet, outbound $11/pallet, storage $15/pallet/month, pick & pack $2.50, labels $0.40/unit, labour $40/hr, supplies +15% markup. Format findings as: 🚨 Missed Charge, 💰 Potential Revenue, ✅ Correctly Billed, ⚠️ Needs Review. Be specific with dollar amounts.`;
   const userMsg=`Audit period: ${period}
 Customer filter: ${custId==='all'?'All customers':CUSTOMERS.find(c=>c.id===custId)?.name}
 Orders: ${JSON.stringify(orders.map(o=>({id:o.id,custId:o.custId,type:o.type,status:o.status,pallets:o.pallets||1,date:o.date})))}

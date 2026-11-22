@@ -21,7 +21,7 @@ function pgBilling(){
       {n:'Pallet Building',d:'If pallet needs to be built',p:'+$10.00/pallet'},
       {n:'Pallet Wrapping',d:'',p:'$5.00/pallet'},
       {n:'New Pallet',d:'',p:'$5.00'},
-      {n:'Labels & Stickers',d:'BOL prints, Amazon labels, etc.',p:'$0.35 each'},
+      {n:'Labels & Stickers',d:'BOL prints, Amazon labels, etc.',p:'$0.40 each'},
       {n:'Pre-packed Box (label only)',d:'',p:'$2.50/box'},
     ]},
     {cat:'Pick & Pack (FBM)',rates:[
@@ -30,7 +30,7 @@ function pgBilling(){
       {n:'Larger Box/Supplies',d:'Supplies at cost',p:'$2.50 + cost +15%'},
     ]},
     {cat:'FBA Prep',rates:[
-      {n:'Labels',d:'',p:'$0.35 each'},
+      {n:'Labels',d:'',p:'$0.40 each'},
       {n:'Kitting',d:'Including ASIN label',p:'$0.75 each'},
       {n:'Box / Supplies',d:'',p:'Cost +15%'},
     ]},
@@ -91,7 +91,7 @@ function calcEst(){
   const storAmt=stor*15;
   const shipAmt=ship*11;
   const wrapAmt=wrap*5;
-  const lblAmt=lbl*0.35;
+  const lblAmt=lbl*RATES.label;
   const total=monthly+recvAmt+storAmt+shipAmt+wrapAmt+lblAmt;
   document.getElementById('est-result').innerHTML=`
     <div style="font-size:11px;color:var(--ink3);font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px">Estimate Breakdown</div>

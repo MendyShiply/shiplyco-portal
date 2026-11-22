@@ -102,6 +102,13 @@ async function openPortal(browser, profile, hash = '', tables = {}) {
     await page.close();
   }
 
+  { // label price matches the published website rate ($0.40 from 2027-01-01)
+    const { page } = await openPortal(browser, { id: 'u1', role: 'customer', customer_id: 'c1', active: true });
+    const rates = await page.evaluate(() => [RATES.label, RATES.fba_label]);
+    check(rates[0] === 0.4 && rates[1] === 0.4, `label rates are $0.40 (got ${rates.join(', ')})`);
+    await page.close();
+  }
+
   { // deactivated account is refused
     const { page } = await openPortal(browser, { id: 'u1', role: 'customer', customer_id: 'x', active: false });
     await page.fill('#lgEmail', 'test@example.com'); await page.fill('#lgPass', 'secret123'); await page.click('#lgBtn');
