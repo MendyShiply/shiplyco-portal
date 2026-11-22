@@ -9,7 +9,7 @@ are not claimed by someone else. Claim yours here, commit and push the claim
 
 | Agent | Folders / files | Task | Since |
 |---|---|---|---|
-| _none_ | | | |
+| Claude Code | core/config.js, features/billing/, features/ai-tools/ | Label price $0.35 to $0.40 | 2026-11-22 |
 
 ## Recently finished
 
