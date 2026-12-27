@@ -87,6 +87,19 @@ logins, store connections (Shopify first), barcode scanning, shipping labels, an
 * Locations tab: every location with type, oversized fit, contents or empty, "Print barcode",
   and multi-select to print several.
 
+## Decisions, Dec 27
+* **Damaged and on hold** at every level: unit, case, LPN (pallet), SKU (all stock of it) and
+  whole customer. Not pickable while set. Keeps reason, photo, who and when.
+* **Disposal button** must always store who clicked it (user) and when.
+* **Floor spots**: Mendy wants permanent floor location labels (barcode + large text) instead
+  of a new label on each pallet. See docs/research/floor-location-labels.md. Trial on the
+  busiest spots first.
+* **Mixed SKU pallets**: how Shiply stacks is its own business. Billing unit stays "one pallet
+  per SKU as received". Note: customers with LPN visibility on would see one LPN with 2 SKUs.
+* **Retailer labels** (Amazon, Walmart, big box: item, box, pallet labels) are handled in the
+  order fulfillment step, not receiving.
+* No FDA permits; food storage rules not needed now. Disposal agreement wording parked.
+
 ## Not discussed yet
 * Inventory: views by product, customer, LPN; adjustments and who can make them; cycle
   counts; customer notifications; low stock alerts.
