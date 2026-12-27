@@ -9,7 +9,7 @@ are not claimed by someone else. Claim yours here, commit and push the claim
 
 | Agent | Folders / files | Task | Since |
 |---|---|---|---|
-| _none_ | | | |
+| Claude Code | .claude/agents/, docs/ | Helper agents (researcher, rules checker, reviewer, tester) + receiving/LPN research | 2026-12-27 |
 
 ## Recently finished
 
