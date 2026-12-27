@@ -9,7 +9,8 @@ are not claimed by someone else. Claim yours here, commit and push the claim
 
 | Agent | Folders / files | Task | Since |
 |---|---|---|---|
-| Claude Code | .claude/agents/, docs/ | Helper agents (researcher, rules checker, reviewer, tester) + receiving/LPN research | 2026-12-27 |
+| Claude Code | docs/requirements.md: all portal requirements from Mendy (PO, products, receiving/LPN, locations). Helper agents .claude/agents/code-reviewer.md and tester.md. Researcher and rules checker helpers + research still to do (waiting on Mendy's OK). | 2026-12-27 |
+| _none_ | | | |
 
 ## Recently finished
 
