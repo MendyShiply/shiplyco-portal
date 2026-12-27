@@ -102,6 +102,26 @@ async function openPortal(browser, profile, hash = '', tables = {}) {
     await page.close();
   }
 
+  { // top bar search finds a pallet by customer name and SKU, and Enter opens its page
+    const tables = {
+      customers: [{ id: 'c1', name: 'Chefman' }],
+      pallets: [{ id: 'P-77', cust_id: 'c1', location: 'A-01-1', items: [{ sku: 'CM-AF-01', totalUnits: '120' }] }],
+      orders: [{ id: 'o9', order_number: 'FBA19HZ1', status: 'pending', cust_id: 'c1' }],
+    };
+    const { page, errors } = await openPortal(browser, { id: 'u1', role: 'admin', full_name: 'Test', active: true }, '', tables);
+    await page.fill('#lgEmail', 'test@example.com'); await page.fill('#lgPass', 'secret123'); await page.click('#lgBtn');
+    await page.waitForSelector('#app', { state: 'visible', timeout: 5000 });
+    await page.fill('#gsInput', 'chefman af-01');
+    await page.waitForSelector('.gs-hit', { timeout: 5000 }).catch(() => {});
+    const hits = await page.$$eval('.gs-hit', els => els.map(e => e.textContent));
+    check(hits.length === 1 && /P-77/.test(hits[0]) && /A-01-1/.test(hits[0]), `search finds the pallet with its location (got ${JSON.stringify(hits)})`);
+    await page.press('#gsInput', 'Enter');
+    await page.waitForTimeout(400);
+    check(await page.evaluate(() => document.getElementById('nv-inventory')?.classList.contains('on')), 'Enter on a pallet opens Inventory');
+    check(errors.length === 0, `search: no errors${errors.length ? ' ' + errors.join('; ') : ''}`);
+    await page.close();
+  }
+
   { // deactivated account is refused
     const { page } = await openPortal(browser, { id: 'u1', role: 'customer', customer_id: 'x', active: false });
     await page.fill('#lgEmail', 'test@example.com'); await page.fill('#lgPass', 'secret123'); await page.click('#lgBtn');

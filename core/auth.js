@@ -74,6 +74,10 @@ function launchApp(profile){
 
 async function doLogout(){
   await sb.auth.signOut();
+  // Forget search results so the next person on this device can't see them.
+  if(typeof _gs!=='undefined'){_gs.data=null;_gs.hits=[];}
+  const gs=document.getElementById('gsInput'); if(gs) gs.value='';
+  const gr=document.getElementById('gsResults'); if(gr) gr.hidden=true;
   document.getElementById('loginScreen').style.display='flex';
   document.getElementById('app').style.display='none';
   const err=document.getElementById('lgErr');
@@ -133,14 +137,14 @@ sb.auth.getSession().then(async ({data:{session}})=>{
 
 
 function toggleMobileNav(){
-  const nav=document.querySelector('nav');
+  const nav=document.getElementById('rail');
   const overlay=document.getElementById('sidebarOverlay');
   if(nav){nav.classList.toggle('open');}
   if(overlay){overlay.classList.toggle('open');}
 }
 
 function closeMobileNav(){
-  const nav=document.querySelector('nav');
+  const nav=document.getElementById('rail');
   const overlay=document.getElementById('sidebarOverlay');
   if(nav){nav.classList.remove('open');}
   if(overlay){overlay.classList.remove('open');}
@@ -149,16 +153,15 @@ function closeMobileNav(){
 function buildNav(){
   const n=document.getElementById('sbNav');
   const items=(typeof _ownerMode!=='undefined'&&_ownerMode)?NAV.owner:(NAV[role]||NAV.customer);
-  let html='<button class="nav-collapse-btn" onclick="toggleSideNav()" title="Collapse sidebar">&#x276E;</button>';
+  let html='';
   items.forEach(i=>{
-    html+='<div class="nv" id="nv-'+i.id+'" data-page="'+i.id+'" role="button" tabindex="0">'+ico(i.i,16)+'<span> '+i.l+'</span></div>';
+    html+='<div class="nv" id="nv-'+i.id+'" data-page="'+i.id+'" role="button" tabindex="0" title="'+i.l+'">'+ico(i.i,22)+'<span>'+i.l+'</span></div>';
   });
   n.innerHTML=html;
   n.querySelectorAll('.nv[data-page]').forEach(el=>{
     el.addEventListener('click',()=>showPage(el.dataset.page));
+    el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showPage(el.dataset.page);}});
   });
-  // Restore collapsed state
-  if(localStorage.getItem('shiplyco_nav_collapsed')==='1') n.classList.add('collapsed');
 }
 
 function toggleSideNav(){
@@ -167,11 +170,6 @@ function toggleSideNav(){
   localStorage.setItem('shiplyco_nav_collapsed', n.classList.contains('collapsed')?'1':'0');
 }
 function showPage(id){ closeMobileNav();
-  // Close mobile nav if open
-  const nav=document.querySelector('nav');
-  const overlay=document.getElementById('sidebarOverlay');
-  if(nav&&nav.classList.contains('open')){nav.classList.remove('open');}
-  if(overlay&&overlay.classList.contains('open')){overlay.classList.remove('open');}
   document.querySelectorAll('.nv').forEach(e=>{e.classList.remove('on');e.removeAttribute('aria-current');});
   const el=document.getElementById('nv-'+id);if(el){el.classList.add('on');el.setAttribute('aria-current','page');}
   const fns={customers:pgCustomers,inbound:pgInbound,dashboard:pgDash,trucks:pgTrucks,containers:pgCont,docs:pgDocs,billing:pgBilling,invoices:pgInvoices,entry:pgEntry,admin:pgAdmin,placeorder:pgPlaceOrder,myorders:pgMyOrders,dispatch:pgDispatch,inventory:pgInventory,labels:pgLabels,picklist:pgPickList,pricing:pgPricing,mytasks:pgMyTasks,leaderboard:pgLeaderboard,supplies:pgSupplies,skumaster:pgSkuMaster,marketplaces:pgMarketplaces,shipping:pgShipping,edi:pgEdi,bol:pgBol,cyclecounts:pgCycleCounts,reports:pgReports,twilio:pgTwilio,ai:pgAi,locations:pgLocations,ownerdash:pgOwnerDash,ownerinv:pgOwnerInventory,ownerentry:pgOwnerEntry,ownerorders:pgOwnerOrders};
