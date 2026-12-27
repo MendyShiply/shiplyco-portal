@@ -9,8 +9,9 @@ are not claimed by someone else. Claim yours here, commit and push the claim
 
 | Agent | Folders / files | Task | Since |
 |---|---|---|---|
+| Claude Code | Helpers 3pl-researcher and rules-checker added. Research reports in docs/research/ (receiving and LPN practice; rules check incl. Texas Ch. 7 and disposal agreement questions). Read them before designing the LPN database. | 2026-12-27 |
 | Claude Code | docs/requirements.md: all portal requirements from Mendy (PO, products, receiving/LPN, locations). Helper agents .claude/agents/code-reviewer.md and tester.md. Researcher and rules checker helpers + research still to do (waiting on Mendy's OK). | 2026-12-27 |
-| Claude Code | .claude/agents/, docs/research/ | Researcher + rules checker helpers, receiving/LPN research | 2026-12-27 |
+| _none_ | | | |
 
 ## Recently finished
 
