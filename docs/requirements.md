@@ -91,14 +91,38 @@ logins, store connections (Shopify first), barcode scanning, shipping labels, an
 * **Damaged and on hold** at every level: unit, case, LPN (pallet), SKU (all stock of it) and
   whole customer. Not pickable while set. Keeps reason, photo, who and when.
 * **Disposal button** must always store who clicked it (user) and when.
-* **Floor spots**: Mendy wants permanent floor location labels (barcode + large text) instead
-  of a new label on each pallet. See docs/research/floor-location-labels.md. Trial on the
-  busiest spots first.
+* **Floor spots**: for now the location label goes on the pallet itself (staff must take care
+  when unwrapping). Permanent floor labels, and rack labels once racked, are a future plan
+  (see docs/research/floor-location-labels.md). The software must not care where the label sits.
 * **Mixed SKU pallets**: how Shiply stacks is its own business. Billing unit stays "one pallet
   per SKU as received". Note: customers with LPN visibility on would see one LPN with 2 SKUs.
 * **Retailer labels** (Amazon, Walmart, big box: item, box, pallet labels) are handled in the
   order fulfillment step, not receiving.
 * No FDA permits; food storage rules not needed now. Disposal agreement wording parked.
+
+## Decisions, Dec 28 (Mendy, after his brother's plan)
+* **One app, roles decide the screens.** Roles: owner, client, inbound, putaway, picker, packer,
+  outbound, Amazon prep. A person with two jobs gets a merged screen.
+* **LPNs stay after putaway.** Stock lives on LPNs, LPNs sit in locations; the location view adds
+  up its LPNs. Full history of every inventory change. Cycle counts to catch drift.
+* **Measuring and weighing every new SKU at inbound is required** (not optional).
+* **Units of measure: each, case, pallet.** Every product can be followed as eaches (single
+  units), cases (its units per case) and pallets.
+* **Count calculator** at receiving: employee enters units per case, then cases across
+  (right to left), deep and rows high (plus loose cases); the system works out the quantity.
+* **FIFO / aging view** (exists in the original portal): shows the customer how long each product
+  has been sitting.
+* **Seasonal items**: a season picker on each product, set by customer or employee when creating
+  or editing it (e.g. fans for warm weather, blankets for cold). The system sends a reminder when
+  that season approaches. Details of who is reminded and when: to confirm.
+* **From the brother's plan (summary only; full plan to be pasted):** 4 photos per pallet at
+  inbound; guided scanning that blocks wrong scans; box recommendation (volume and longest side,
+  learns from packer overrides); measuring station (scale + camera); fast mover replenishment
+  tasks; exceptions queue with photos and client alerts; AI carrier detection on labels with
+  packer confirmation; "UPS picked up" marks every order in that bin; wholesale pallets with a
+  truck photo; Amazon flows A and B plus special prep; billing incl. hourly counting; label
+  creation as a Beta placeholder; client dashboard and notifications. Build order: core inventory
+  and putaway, daily orders, wholesale, Amazon, billing, extras.
 
 ## Not discussed yet
 * Inventory: views by product, customer, LPN; adjustments and who can make them; cycle

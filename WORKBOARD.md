@@ -9,10 +9,11 @@ are not claimed by someone else. Claim yours here, commit and push the claim
 
 | Agent | Folders / files | Task | Since |
 |---|---|---|---|
+| Claude Code | docs/requirements.md: Dec 28 decisions (roles in one app, LPNs kept, measuring required, each/case/pallet, count calculator, FIFO aging, seasonal picker) + summary of the brother's plan. | 2026-12-28 |
 | Claude Code | docs/requirements.md: Dec 27 decisions (damage/hold levels, disposal who, floor labels, mixed SKU billing). docs/research/floor-location-labels.md added. Still gathering requirements; nothing being built. | 2026-12-27 |
 | Claude Code | Helpers 3pl-researcher and rules-checker added. Research reports in docs/research/ (receiving and LPN practice; rules check incl. Texas Ch. 7 and disposal agreement questions). Read them before designing the LPN database. | 2026-12-27 |
 | Claude Code | docs/requirements.md: all portal requirements from Mendy (PO, products, receiving/LPN, locations). Helper agents .claude/agents/code-reviewer.md and tester.md. Researcher and rules checker helpers + research still to do (waiting on Mendy's OK). | 2026-12-27 |
-| Claude Code | docs/requirements.md | Record decisions from Mendy and brother plan | 2026-12-28 |
+| _none_ | | | |
 
 ## Recently finished
 
