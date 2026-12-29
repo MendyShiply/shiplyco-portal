@@ -114,7 +114,7 @@ logins, store connections (Shopify first), barcode scanning, shipping labels, an
   has been sitting.
 * **Seasonal items**: a season picker on each product, set by customer or employee when creating
   or editing it (e.g. fans for warm weather, blankets for cold). The system sends a reminder when
-  that season approaches. Details of who is reminded and when: to confirm.
+  that season approaches. The reminder goes to the customer.
 * **From the brother's plan (summary only; full plan to be pasted):** 4 photos per pallet at
   inbound; guided scanning that blocks wrong scans; box recommendation (volume and longest side,
   learns from packer overrides); measuring station (scale + camera); fast mover replenishment
@@ -123,6 +123,21 @@ logins, store connections (Shopify first), barcode scanning, shipping labels, an
   truck photo; Amazon flows A and B plus special prep; billing incl. hourly counting; label
   creation as a Beta placeholder; client dashboard and notifications. Build order: core inventory
   and putaway, daily orders, wholesale, Amazon, billing, extras.
+
+## Decisions, Dec 29
+* **Measure eaches and cases.** At inbound, for each new SKU: weigh and measure one each (single
+  unit) and one full case. Pallet weight = cases x case weight + about 50 lb for the pallet
+  (setting). Pallet height can be worked out the same way from case height x rows.
+* **Price sheets.** A general price sheet every customer gets by default. Per customer
+  overrides of any single line (e.g. Walmart customer: $5 in and $5 out). Overrides can also be
+  limited to dates, specific pallets/LPNs or SKUs (e.g. $13/month storage on certain pallets,
+  $15 general). The most specific price wins.
+* **Invoices in the portal.** Each customer has an invoice that builds itself through the month
+  from billable actions. Mendy reviews it, then downloads it as Excel to upload to QuickBooks.
+  QuickBooks stays the legal/accounting record.
+* **Payments (later).** Connect Sola Payments so customers pay invoices in the portal; possibly
+  send invoices from the portal too. Card details must go through Sola's own secure fields,
+  never our servers. Payments must also be recorded in QuickBooks.
 
 ## Not discussed yet
 * Inventory: views by product, customer, LPN; adjustments and who can make them; cycle
