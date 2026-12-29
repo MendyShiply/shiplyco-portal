@@ -120,7 +120,7 @@ logins, store connections (Shopify first), barcode scanning, shipping labels, an
   learns from packer overrides); measuring station (scale + camera); fast mover replenishment
   tasks; exceptions queue with photos and client alerts; AI carrier detection on labels with
   packer confirmation; "UPS picked up" marks every order in that bin; wholesale pallets with a
-  truck photo; Amazon flows A and B plus special prep; billing incl. hourly counting; label
+  truck photo; Amazon flows A and B plus Retail Prep; billing incl. hourly counting; label
   creation as a Beta placeholder; client dashboard and notifications. Build order: core inventory
   and putaway, daily orders, wholesale, Amazon, billing, extras.
 
@@ -138,6 +138,9 @@ logins, store connections (Shopify first), barcode scanning, shipping labels, an
 * **Payments (later).** Connect Sola Payments so customers pay invoices in the portal; possibly
   send invoices from the portal too. Card details must go through Sola's own secure fields,
   never our servers. Payments must also be recorded in QuickBooks.
+
+* **Retail Prep** is the name of the prep service for Amazon FBA, Walmart, Costco and other big
+  box stores (item, box and pallet labeling and prep). Use this name everywhere in the portal.
 
 ## Not discussed yet
 * Inventory: views by product, customer, LPN; adjustments and who can make them; cycle
